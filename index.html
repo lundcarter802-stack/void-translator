@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Void Script Translator</title>
+
+<style>
+
+body{
+background:black;
+color:#00ffcc;
+font-family:monospace;
+text-align:center;
+padding:40px;
+}
+
+textarea{
+width:80%;
+height:120px;
+font-size:20px;
+margin:10px;
+background:#111;
+color:white;
+border:2px solid #00ffcc;
+}
+
+#output{
+font-size:28px;
+margin-top:20px;
+word-wrap:break-word;
+}
+
+button{
+padding:12px;
+font-size:18px;
+background:#00ffcc;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>VOID SCRIPT TRANSLATOR</h1>
+
+<textarea id="input" placeholder="Type English here"></textarea>
+
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<div id="output"></div>
+
+<script>
+
+const map = {
+
+A:"Ⱥ̷̿", B:"Ƀ̴͝", C:"Ȼ̶̍", D:"Đ̵͗", E:"Ɇ̷̈́",
+F:"Ƒ̸͝", G:"Ǥ̴̽", H:"Ħ̷̎", I:"Ɨ̶͗", J:"Ɉ̷̽",
+K:"Ӄ̴͝", L:"Ł̶̍", M:"Ӎ̷̈́", N:"Ň̴͗", O:"Ø̷̎",
+P:"Ҏ̶͝", Q:"Ҩ̷̽", R:"Я̴̈́", S:"⊗̷̿", T:"Ŧ̴͝",
+U:"Ʉ̶̍", V:"V̷̈́̇", W:"Ѡ̴͗", X:"Ж̷̎", Y:"¥̶͝",
+Z:"Ƶ̷̽",
+
+0:"⊘̷̿",1:"𖦹̴͝",2:"૨̶̍",3:"𖦿̷̈́",4:"४̴͗",
+5:"𖦾̷̎",6:"Ϭ̶͝",7:"৭̷̽",8:"Ȣ̴̈́",9:"९̷̿"
+
+};
+
+function convert(){
+
+let text = document.getElementById("input").value.toUpperCase();
+let result = "";
+
+for(let i=0;i<text.length;i++){
+
+let char = text[i];
+result += map[char] || char;
+
+}
+
+document.getElementById("output").innerText = result;
+
+}
+
+</script>
+
+</body>
+</html>
